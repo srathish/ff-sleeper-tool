@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sleeper Lab — Fantasy Football Draft Tool</title>
+  <meta name="description" content="Find fantasy football sleepers with a transparent value-over-ADP scoring engine. Track your draft live." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="brand">
+        <span class="logo">🏈</span>
+        <div>
+          <h1>Sleeper Lab</h1>
+          <p class="tagline">Draft-day sleeper finder with a transparent value engine</p>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num" id="statCount">0</span><span class="stat-label">players</span></div>
+        <div class="stat"><span class="stat-num" id="statDrafted">0</span><span class="stat-label">drafted</span></div>
+        <div class="stat"><span class="stat-num" id="statTop">—</span><span class="stat-label">top sleeper</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="controls">
+      <div class="control-group search">
+        <input type="search" id="search" placeholder="Search player or team…" autocomplete="off" />
+      </div>
+      <div class="control-group pos-filters" id="posFilters">
+        <button class="chip active" data-pos="ALL">All</button>
+        <button class="chip" data-pos="QB">QB</button>
+        <button class="chip" data-pos="RB">RB</button>
+        <button class="chip" data-pos="WR">WR</button>
+        <button class="chip" data-pos="TE">TE</button>
+      </div>
+      <div class="control-group toggles">
+        <label class="toggle"><input type="checkbox" id="hideDrafted" /> Hide drafted</label>
+        <select id="sortBy" aria-label="Sort by">
+          <option value="score">Sort: Sleeper Score</option>
+          <option value="adp">Sort: ADP (cheapest)</option>
+          <option value="upside">Sort: Upside</option>
+          <option value="opportunity">Sort: Opportunity</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="tunables">
+      <span class="tun-label">Weight the engine to your league:</span>
+      <div class="sliders">
+        <label>Value vs ADP <input type="range" id="wValue" min="0" max="100" value="40" /><b id="wValueV">40</b></label>
+        <label>Opportunity <input type="range" id="wOpp" min="0" max="100" value="25" /><b id="wOppV">25</b></label>
+        <label>Upside <input type="range" id="wUp" min="0" max="100" value="20" /><b id="wUpV">20</b></label>
+        <label>Risk penalty <input type="range" id="wRisk" min="0" max="100" value="15" /><b id="wRiskV">15</b></label>
+      </div>
+      <button class="reset" id="resetWeights">reset</button>
+    </section>
+
+    <section class="board" id="board"><!-- cards injected here --></section>
+
+    <p class="empty" id="empty" hidden>No players match those filters.</p>
+  </main>
+
+  <footer class="footer">
+    <p>
+      <strong>Sleeper Lab</strong> — built as a static draft companion.
+      Scores are a transparent model, not gospel: tune the sliders, trust your read.
+    </p>
+    <p class="muted">Data is editable in <code>data.js</code>. Your draft picks save locally in this browser.</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
